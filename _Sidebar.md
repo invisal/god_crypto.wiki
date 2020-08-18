@@ -1,7 +1,7 @@
 ## About
 * [[Home]]
 
-### Manuals
+## Manuals
 * [[AES]]
 * [[RSA]]
 * [[HMAC]]
