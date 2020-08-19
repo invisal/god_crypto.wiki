@@ -1,5 +1,11 @@
 The Time-based One-time Password (TOTP) is algorithm to generate a one-time password by using the current time. `god_crypto` has TOTP implemented out of the box.
 
+```
+import { TOTP } from "https://deno.land/x/god_crypto/otp.ts";
+```
+
+### Overview
+
 - [Usage](#usage)
 - Reference
   - [`constructor`](#constructor)
@@ -8,9 +14,7 @@ The Time-based One-time Password (TOTP) is algorithm to generate a one-time pass
   - [`verify`](#verify)
   - [`generate`](#generate)
 
-```
-import { TOTP } from "https://deno.land/x/god_crypto/otp.ts";
-```
+---
 
 ## Usage
 
