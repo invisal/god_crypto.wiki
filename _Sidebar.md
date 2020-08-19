@@ -1,8 +1,11 @@
 ## About
 * [[Home]]
 
-## Manuals
+## Reference
 * [[AES]]
 * [[RSA]]
 * [[HMAC]]
 * [[OTOP]]
+
+## Utility
+* [[encode]]
