@@ -5,7 +5,7 @@
 * [[AES]]
 * [[RSA]]
 * [[HMAC]]
-* [[OTOP]]
+* [[TOTP]]
 
 ## Utility
 * [[encode]]
