@@ -3,20 +3,20 @@ import { RSA } from "https://deno.land/x/god_crypto/rsa.ts";
 ```
 
 ### Overview
-- Usage
-- Reference
+- [Usage](#usage)
+- [References](#references)
   - Import key with `parseKey`
   - [`constructor`](#construct)
   - [`encrypt`](#encrypt)
   - [`decrypt`](#decrypt)
   - [`sign`](#sign)
   - [`verify`](#verify)
-- Examples
+- [Examples](#examples)
   - [Sign and Verify with RS256 for JWT](#sign-and-verify-with-rs256-for-jwt)
 
 ---
 
-### Usage
+## Usage
 
 ```typescript
 import { RSA } from "https://deno.land/x/god_crypto/rsa.ts";
