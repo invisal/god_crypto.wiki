@@ -131,6 +131,11 @@ await rsa.sign(message, options);
 ```typescript
 const rsa = new RSA(privateKey);
 await rsa.sign("Hello World");
+
+// Convert it to different encoding
+(await rsa.sign("Hello World")).hex();
+(await rsa.sign("Hello World")).base64();
+(await rsa.sign("Hello World")).base64url();
 ```
 
 ---
