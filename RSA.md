@@ -6,11 +6,11 @@ import { RSA } from "https://deno.land/x/god_crypto/rsa.ts";
 - Usage
 - Reference
   - Import key with `parseKey`
-  - [constructor](#construct)
+  - [`constructor`](#construct)
   - [`encrypt`](#encrypt)
   - [`decrypt`](#decrypt)
-  - `sign`
-  - `verify`
+  - [`sign`](#sign)
+  - [`verify`](#verify)
 - Examples
   - [Sign and Verify with RS256 for JWT](#sign-and-verify-with-rs256-for-jwt)
 
@@ -136,6 +136,29 @@ await rsa.sign("Hello World");
 (await rsa.sign("Hello World")).hex();
 (await rsa.sign("Hello World")).base64();
 (await rsa.sign("Hello World")).base64url();
+```
+
+---
+
+### sign
+
+```typescript
+const rsa = new RSA(key);
+await rsa.verify(signature, message, options);
+```
+
+| Parameters | Default | Description |
+| --- | --- | --- |
+| `signature` | | Signature in `Uint8Array` |
+| `message` | | Message to verify. Take `Uint8Array` or `string` |
+| `options` | |  |
+| `>>options.algorithm` | `rsassa-pkcs1-v1_5` | Support only `rsassa-pkcs1-v1_5` |
+| `>>options.hash` | `sha256` | Support only `sha256` |
+
+**Example**
+```typescript
+const signature = await new RSA(privateKey).sign("Hello World");
+await new RSA(privateKey).verify(signature, "Hello World");
 ```
 
 ---
