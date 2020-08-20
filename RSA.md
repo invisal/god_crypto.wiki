@@ -6,13 +6,13 @@ import { RSA } from "https://deno.land/x/god_crypto/rsa.ts";
 - Usage
 - Reference
   - Import key with `parseKey`
-  - constructor
-  - encrypt
-  - decrypt
-  - sign
-  - unsign
+  - [constructor](#construct)
+  - [`encrypt`](#encrypt)
+  - [`decrypt`](#decrypt)
+  - `sign`
+  - `verify`
 - Examples
-  - Sign and Verify with RS256 for JWT
+  - [Sign and Verify with RS256 for JWT](#sign-and-verify-with-rs256-for-jwt)
 
 ---
 
@@ -96,7 +96,7 @@ await rsa.encrypt("Hello World", { padding: "pkcs1" });
 
 ```typescript
 const rsa = new RSA(key);
-await rsa.encrypt(cipher, options);
+await rsa.decrypt(cipher, options);
 ```
 | Parameters | Default | Description |
 | --- | --- | --- |
