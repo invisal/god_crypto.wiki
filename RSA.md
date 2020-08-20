@@ -204,7 +204,7 @@ console.log(await rsa.verify(
 ```
 Signing JSON Web Token (JWT)
 
-```
+```typescript
 const privateKey = `-----BEGIN RSA PRIVATE KEY-----
   MIIEogIBAAKCAQEAnzyis1ZjfNB0bBgKFMSvvkTtwlvBsaJq7S5wA+kzeVOVpVWw
   kWdVha4s38XM/pa/yr47av7+z3VTmvDRyAHcaT92whREFpLv9cj5lTeJSibyr/Mr
@@ -236,11 +236,12 @@ const privateKey = `-----BEGIN RSA PRIVATE KEY-----
 const key = RSA.parseKey(privateKey);
 const rsa = new RSA(key);
 
-const payload = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0";
+const header = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9"
+const payload = "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0";
 const signature = await rsa.sign(
-  payload,
+  header + "." + payload,
   { algorithm: "rsassa-pkcs1-v1_5", hash: "sha256" },
 );
 
-console.log(payload + "." + signature);
+console.log(header + "." + payload+ "." + signature);
 ```
