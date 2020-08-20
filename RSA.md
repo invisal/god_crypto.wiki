@@ -1,4 +1,4 @@
-**Example**
+## Examples
 
 ```typescript
 import { RSA } from "https://deno.land/x/god_crypto/mod.ts";
@@ -17,9 +17,9 @@ new RSA(publicKey, { padding: "oaep", hash: "sha256" });
 new RSA(publicKey, { padding: "pkcs1" });
 ```
 
-Verify RS256 JWT
+#### Verify RS256 JWT
 
-```
+```typescript
 import { RSA }    from "https://deno.land/x/god_crypto/rsa.ts";
 import { encode}  from "https://deno.land/x/god_crypto/encode.ts";
 
