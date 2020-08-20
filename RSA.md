@@ -76,8 +76,8 @@ await rsa.encrypt(message, options);
 | --- | --- | --- |
 | `message` | | Message to encrypt. Take `Uint8Array` or `string` |
 | `options` | |  |
-| `>> options.padding` | `oaep` | Padding. Support two padding: `pkcs1` and `oaep` |
-| `>> options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1` and `sha256` Applied only `oaep` padding mode |
+| `>>options.padding` | `oaep` | Padding. Support two padding: `pkcs1` and `oaep` |
+| `>>options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1` and `sha256` Applied only `oaep` padding mode |
 
 **Example**
 ```typescript
@@ -102,13 +102,35 @@ await rsa.decrypt(cipher, options);
 | --- | --- | --- |
 | `cipher` | | `Uint8Array` Cipher text to decrypt |
 | `options` | |  |
-| `>> options.padding` | `oaep` | Padding. Support two padding: `pkcs1` and `oaep` |
-| `>> options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1` and `sha256` Applied only `oaep` padding mode |
+| `>>options.padding` | `oaep` | Padding. Support two padding: `pkcs1` and `oaep` |
+| `>>options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1` and `sha256` Applied only `oaep` padding mode |
 
 **Example**
 ```typescript
 const cipher = await new RSA(publicKey).encrypt("Hello World");
 const plain = await new RSA(privateKey).decrypt(cipher);
+```
+
+---
+
+### sign
+
+```typescript
+const rsa = new RSA(key);
+await rsa.sign(message, options);
+```
+
+| Parameters | Default | Description |
+| --- | --- | --- |
+| `message` | | Message to sign. Take `Uint8Array` or `string` |
+| `options` | |  |
+| `>>options.algorithm` | `rsassa-pkcs1-v1_5` | Support only `rsassa-pkcs1-v1_5` |
+| `>>options.hash` | `sha256` | Support only `sha256` |
+
+**Example**
+```typescript
+const rsa = new RSA(privateKey);
+await rsa.sign("Hello World");
 ```
 
 ---
