@@ -5,7 +5,7 @@ import { RSA } from "https://deno.land/x/god_crypto/rsa.ts";
 ### Overview
 - [Usage](#usage)
 - [References](#references)
-  - Import key with `parseKey`
+  - [Import key with `parseKey`](#import-with-parsekey)
   - [`constructor`](#construct)
   - [`encrypt`](#encrypt)
   - [`decrypt`](#decrypt)
@@ -140,7 +140,7 @@ await rsa.sign("Hello World");
 
 ---
 
-### sign
+### verify
 
 ```typescript
 const rsa = new RSA(key);
@@ -166,6 +166,8 @@ await new RSA(privateKey).verify(signature, "Hello World");
 ## Examples
 
 #### Sign and Verify with RS256 for JWT
+
+Verifying JSON Web Token (JWT)
 
 ```typescript
 import { RSA }    from "https://deno.land/x/god_crypto/rsa.ts";
@@ -200,3 +202,4 @@ console.log(await rsa.verify(
   { algorithm: "rsassa-pkcs1-v1_5", hash: "sha256" },
 ));
 ```
+Signing JSON Web Token (JWT)
