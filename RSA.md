@@ -77,7 +77,7 @@ await rsa.encrypt(message, options);
 | `message` | | Message to encrypt. Take `Uint8Array` or `string` |
 | `options` | |  |
 | `>>options.padding` | `oaep` | Padding. Support two padding: `pkcs1` and `oaep` |
-| `>>options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1` and `sha256` Applied only `oaep` padding mode |
+| `>>options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1`, `sha256`, and `sha512` Applied only `oaep` padding mode |
 
 **Example**
 ```typescript
@@ -103,7 +103,7 @@ await rsa.decrypt(cipher, options);
 | `cipher` | | `Uint8Array` Cipher text to decrypt |
 | `options` | |  |
 | `>>options.padding` | `oaep` | Padding. Support two padding: `pkcs1` and `oaep` |
-| `>>options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1` and `sha256` Applied only `oaep` padding mode |
+| `>>options.hash` | `sha256` | Hash algorithm used in mask generation function. Support `sha1`, `sha256`, and `sha512` Applied only `oaep` padding mode |
 
 **Example**
 ```typescript
@@ -124,8 +124,8 @@ await rsa.sign(message, options);
 | --- | --- | --- |
 | `message` | | Message to sign. Take `Uint8Array` or `string` |
 | `options` | |  |
-| `>>options.algorithm` | `rsassa-pkcs1-v1_5` | Support only `rsassa-pkcs1-v1_5` |
-| `>>options.hash` | `sha256` | Support only `sha256` |
+| `>>options.algorithm` | `rsassa-pkcs1-v1_5` | `rsassa-pkcs1-v1_5` and `rsassa-pss` |
+| `>>options.hash` | `sha256` | `sha1`, `sha256`, and `sha512` |
 
 **Example**
 ```typescript
@@ -152,8 +152,8 @@ await rsa.verify(signature, message, options);
 | `signature` | | Signature in `Uint8Array` |
 | `message` | | Message to verify. Take `Uint8Array` or `string` |
 | `options` | |  |
-| `>>options.algorithm` | `rsassa-pkcs1-v1_5` | Support only `rsassa-pkcs1-v1_5` |
-| `>>options.hash` | `sha256` | Support only `sha256` |
+| `>>options.algorithm` | `rsassa-pkcs1-v1_5` | `rsassa-pkcs1-v1_5` and `rsassa-pss` |
+| `>>options.hash` | `sha256` | `sha1`, `sha256`, and `sha512` |
 
 **Example**
 ```typescript
